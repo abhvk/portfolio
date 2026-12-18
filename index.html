@@ -1,146 +1,309 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap"
-        rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="style.css">
-  
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>Abhay Khillare - Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2ec" id="theme-color-meta">
+  <meta name="description" content="Abhi Khillare — Civil Engineer focused on structural engineering, site coordination, inspection and digital workflows.">
+  <title>Abhi Khillare — Civil Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Abhi Khillare home">
+      <span class="brand-mark">AK<span>.</span></span>
+      <span class="brand-name">ABHI KHILLARE<small>CIVIL ENGINEERING</small></span>
+    </a>
 
-<body class="h-full">
-    <div class="master h-full ">
-        <div class="imgdiv w-full flex items-center justify-center">
-            <img class="mt-6 rounded-full overflow-hidden w-20 h-20 border-2 border-red-300"
-                src="https://github.com/abhaykhillare/portfolio/blob/78fa43a09415f5f7143c68825eff4011bb90badc/myimg.jpg"
-                alt="" srcset="">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#work">Selected work</a>
+      <a href="#contact" class="nav-contact">Let’s talk <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.7"/><path d="M12 1.8v2.1M12 20.1v2.1M4.79 4.79l1.48 1.48m11.46 11.46 1.48 1.48M1.8 12h2.1m16.2 0h2.1M4.79 19.21l1.48-1.48M17.73 6.27l1.48-1.48"/>
+      </svg>
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.1 15.2A8.5 8.5 0 0 1 8.8 3.9 8.6 8.6 0 1 0 20.1 15.2Z"/><path d="m16.8 3.2.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5-1.5-.5 1.5-.5.5-1.5Z"/>
+      </svg>
+      <span class="theme-toggle-text">DARK</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> CIVIL ENGINEER <span class="eyebrow-dot">/</span> CHH. SAMBHAJINAGAR, INDIA</div>
+        <h1 id="hero-title">Building with<br><em>clarity.</em> Thinking<br>in structures.</h1>
+        <p class="hero-intro">I’m Abhi — a civil engineer interested in the logic behind structures, the discipline of site execution, and the tools that make engineering work smarter.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="font-dmserif main w-full h-fullflex mt-2 justify-center border-t-0">
-            <p class="text-center flex flex-col">
-                <span>Abhi Khillare</span>
-
-                <span class="font-ebgrmd position text-xs text-thin text-gray-600">
-                    full stack developer
-                </span>
-            </p>
-
+        <div class="hero-meta">
+          <span><i class="status-dot"></i> OPEN TO ENGINEERING OPPORTUNITIES</span>
+          <span class="meta-index">01 — 04</span>
         </div>
-        <div class="w-full font-ebgrmd text-gray-700">
-            <div class="container">
-                <p>I am a <span class="typed-text"></span><span class="cursor">&nbsp;</span></p>
+      </div>
+
+      <div class="hero-art" aria-label="Technical illustration of a structural building frame">
+        <div class="art-topline"><span>STRUCTURAL STUDY / 001</span><span>FIG. A</span></div>
+        <div class="art-grid"></div>
+<svg class="structure-svg" viewBox="0 0 620 590" role="img" aria-labelledby="structure-title structure-desc">
+  <title id="structure-title">Reinforced concrete structural frame</title>
+  <desc id="structure-desc">An animated axonometric engineering illustration showing a three-storey reinforced concrete frame, floor slabs, beams, columns, foundations, grid lines and technical dimensions.</desc>
+  <defs>
+    <linearGradient id="slabTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dce8dc" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#8fa89b" stop-opacity=".055"/>
+    </linearGradient>
+    <linearGradient id="slabEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9b18e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e78b62" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="columnFace" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e4eee4" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#e4eee4" stop-opacity=".055"/>
+      <stop offset="1" stop-color="#e78b62" stop-opacity=".22"/>
+    </linearGradient>
+    <filter id="frameShadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <pattern id="slabHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V8" stroke="#dce8dc" stroke-opacity=".12" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- datum and ground shadow -->
+  <ellipse cx="323" cy="505" rx="204" ry="24" fill="#000" opacity=".23" filter="url(#frameShadow)"/>
+  <path class="ground-datum" d="M82 484L319 553L552 484" fill="none" stroke="#9bb0a5" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 6"/>
+
+  <!-- footing pads -->
+  <g class="foundation-lines" fill="url(#slabTop)" stroke="#b7c9bd" stroke-opacity=".6" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M132 450L160 442L184 454L156 464Z"/><path d="M132 450V466L156 478V464Z" fill="url(#slabEdge)"/>
+    <path d="M357 384L385 376L409 388L381 398Z"/><path d="M357 384V400L381 412V398Z" fill="url(#slabEdge)"/>
+    <path d="M464 426L492 418L516 430L488 440Z"/><path d="M464 426V442L488 454V440Z" fill="url(#slabEdge)"/>
+    <path d="M239 494L267 486L291 498L263 508Z"/><path d="M239 494V510L263 522V508Z" fill="url(#slabEdge)"/>
+  </g>
+
+  <!-- structural column shafts: rear plane and interior grid -->
+  <g class="column-shafts" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#c7d6cb" stroke-opacity=".7" stroke-width="7">
+      <path d="M160 178V443M270 210V493M380 114V383M489 145V425"/>
+      <path d="M215 194V466M325 162V408M435 130V448" stroke-opacity=".4" stroke-width="4"/>
+    </g>
+    <g stroke="url(#columnFace)" stroke-width="3">
+      <path d="M160 178V443M270 210V493M380 114V383M489 145V425"/>
+    </g>
+    <g stroke="#e78b62" stroke-width="1.2" stroke-opacity=".9">
+      <path d="M163 180V442M273 148V491M383 116V382M492 147V424"/>
+    </g>
+  </g>
+
+  <!-- lower and middle slab plates -->
+  <g class="slab-plates" stroke-linejoin="round">
+    <path d="M160 354L380 290L489 321L270 386Z" fill="url(#slabTop)" stroke="#dce8dc" stroke-opacity=".72" stroke-width="1.8"/>
+    <path d="M270 386L489 321V333L270 398Z" fill="url(#slabEdge)" stroke="#e78b62" stroke-opacity=".7" stroke-width="1"/>
+    <path d="M160 354L270 386V398L160 366Z" fill="#dce8dc" fill-opacity=".08" stroke="#dce8dc" stroke-opacity=".28"/>
+    <path d="M160 266L380 202L489 233L270 298Z" fill="url(#slabTop)" stroke="#dce8dc" stroke-opacity=".72" stroke-width="1.8"/>
+    <path d="M270 298L489 233V245L270 310Z" fill="url(#slabEdge)" stroke="#e78b62" stroke-opacity=".7" stroke-width="1"/>
+    <path d="M160 266L270 298V310L160 278Z" fill="#dce8dc" fill-opacity=".08" stroke="#dce8dc" stroke-opacity=".28"/>
+  </g>
+
+  <!-- structural beam grid across each floor -->
+  <g class="beam-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#dce8dc" stroke-width="2.4" stroke-opacity=".83">
+      <path d="M160 354L380 290L489 321L270 386Z"/>
+      <path d="M160 266L380 202L489 233L270 298Z"/>
+      <path d="M160 178L380 114L489 145L270 210Z"/>
+      <path d="M215 338L435 274M270 386L270 298L270 210M325 306L325 242L325 178M380 290L380 202L380 114" stroke-opacity=".44" stroke-width="1.5"/>
+      <path d="M160 354L270 386M160 266L270 298M160 178L270 210" stroke-opacity=".42"/>
+    </g>
+    <g stroke="#e78b62" stroke-width="2.1" stroke-opacity=".95">
+      <path d="M160 266L270 298L489 233"/>
+      <path d="M160 354L270 386L489 321"/>
+      <path d="M270 210L489 145" stroke-opacity=".6"/>
+    </g>
+    <g stroke="#e7eee6" stroke-width="1" stroke-opacity=".35" stroke-dasharray="4 5">
+      <path d="M215 194L435 130M215 282L435 218M215 370L435 306"/>
+      <path d="M325 162V426M435 130V448"/>
+    </g>
+  </g>
+
+  <!-- roof slab, drawn last for a crisp top silhouette -->
+  <g class="roof-plate" stroke-linejoin="round">
+    <path d="M160 178L380 114L489 145L270 210Z" fill="url(#slabTop)" stroke="#edf2e9" stroke-width="2.2" stroke-opacity=".9"/>
+    <path d="M270 210L489 145V157L270 222Z" fill="url(#slabEdge)" stroke="#e78b62" stroke-opacity=".8" stroke-width="1.1"/>
+    <path d="M160 178L270 210V222L160 190Z" fill="#dce8dc" fill-opacity=".07" stroke="#dce8dc" stroke-opacity=".35"/>
+    <path d="M215 162L435 98L462 106L242 171Z" fill="url(#slabHatch)" opacity=".7"/>
+  </g>
+
+  <!-- edge reinforcement and column connection markers -->
+  <g class="connection-nodes" fill="#e78b62" stroke="#263b3b" stroke-width="3">
+    <circle cx="160" cy="178" r="5.5"/><circle cx="380" cy="114" r="5.5"/><circle cx="489" cy="145" r="5.5"/>
+    <circle cx="270" cy="298" r="4.5"/><circle cx="380" cy="290" r="4.5"/><circle cx="270" cy="386" r="4.5"/>
+  </g>
+  <g class="rebar-detail" fill="none" stroke="#e7a17c" stroke-width="1.1" stroke-linecap="round" opacity=".8">
+    <path d="M151 430V452M156 430V455M161 430V458M166 430V455"/>
+    <path d="M261 478V501M266 478V504M271 478V507M276 478V504"/>
+    <path d="M371 369V392M376 369V395M381 369V398M386 369V395"/>
+  </g>
+
+  <!-- dimension strings and callouts -->
+  <g class="dimension-lines" fill="none" stroke="#b9c9c4" stroke-width="1.1" opacity=".78">
+    <path d="M111 178V443M104 178H119M104 443H119"/>
+    <path d="M160 468L270 500L489 436M160 474L160 460M270 506V491M489 442V428"/>
+    <path d="M380 92L507 55M380 99V86M507 62V49"/>
+    <path d="M516 145L542 153L542 233" stroke-dasharray="3 4"/>
+  </g>
+  <g fill="#c4d2cc" font-family="DM Mono, monospace" font-size="9" letter-spacing="1.15">
+    <text x="79" y="328" transform="rotate(-90 79 328)">STOREY HEIGHT</text>
+    <text x="260" y="531">COLUMN GRID / C–04</text>
+    <text x="432" y="47">ROOF SLAB</text>
+    <text x="522" y="250" transform="rotate(-90 522 250)">ELEVATION</text>
+  </g>
+  <g class="axis-labels" font-family="DM Mono, monospace" font-size="8" fill="#e78b62" letter-spacing="1">
+    <text x="145" y="165">A</text><text x="375" y="99">B</text><text x="496" y="139">C</text><text x="260" y="225">D</text>
+  </g>
+</svg>
+        <div class="art-stamp"><span class="stamp-cross">✳</span><span>FORM FOLLOWS<br>FORCE & FUNCTION</span></div>
+        <div class="art-coordinate">19°52' N&nbsp; / &nbsp;75°21' E</div>
+        <div class="art-caption"><span>CONCEPTUAL FRAME</span><span>NOT TO SCALE</span></div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <section class="intro-band" id="about">
+      <div class="section-wrap intro-grid">
+        <div class="section-kicker"><span>01</span> / THE ENGINEER</div>
+        <div class="intro-main reveal">
+          <p class="large-statement">Good engineering is more than making things stand. It’s about understanding <em>why</em> they stand — and making every decision count.</p>
+          <div class="intro-bottom">
+            <div class="portrait-wrap">
+              <img src="https://raw.githubusercontent.com/abhaykhillare/portfolio/78fa43a09415f5f7143c68825eff4011bb90badc/myimg.jpg" alt="Portrait of Abhi Khillare" onerror="this.style.display='none';this.parentElement.classList.add('portrait-fallback')">
+              <span class="portrait-initials">AK</span>
             </div>
+            <div class="intro-bio">
+              <h2>Curious by nature.<br>Engineer by training.</h2>
+              <p>My interests span structural behaviour, construction quality, site coordination and practical digital solutions. I enjoy connecting what is drawn on paper with what is built on site — with attention to detail at every stage.</p>
+              <a class="underlined-link" href="#contact">More about working together <span>↗</span></a>
+            </div>
+            <div class="intro-side-note"><span class="note-rule"></span><p>OBSERVE<br>ANALYSE<br>BUILD BETTER</p></div>
+          </div>
         </div>
-        <div class="border-2 mt-6"></div>
+      </div>
+    </section>
 
-        <div class="mt-6">
+    <section class="expertise-section section-wrap" id="expertise">
+      <div class="section-heading reveal">
+        <div class="section-kicker"><span>02</span> / WHAT I BRING</div>
+        <div><h2>Engineering, from<br><em>ground to grid.</em></h2><p class="heading-note">A blend of on-site understanding, structural thinking and a digital-first approach.</p></div>
+      </div>
+      <div class="expertise-grid">
+        <article class="expertise-card reveal">
+          <div class="card-top"><span>01 / FIELD</span><span class="card-icon" aria-hidden="true">↗</span></div>
+          <svg class="mini-illustration" viewBox="0 0 220 110" aria-hidden="true"><path d="M24 87H196M39 87V28H181V87M39 48H181M39 68H181M75 28V87M110 28V87M145 28V87"/><path d="M31 28L110 9L189 28M31 48L110 29L189 48"/><path class="accent-stroke" d="M24 87L110 68L196 87"/><circle cx="75" cy="48" r="3"/><circle cx="145" cy="68" r="3"/></svg>
+          <h3>Site & quality<br>coordination</h3>
+          <p>Construction observations, inspection workflows, workmanship checks and clear documentation from the field.</p>
+          <div class="tag-row"><span>Inspection</span><span>Coordination</span><span>QA / QC</span></div>
+        </article>
+        <article class="expertise-card reveal">
+          <div class="card-top"><span>02 / STRUCTURE</span><span class="card-icon" aria-hidden="true">⌁</span></div>
+          <svg class="mini-illustration" viewBox="0 0 220 110" aria-hidden="true"><path d="M34 88V23H186V88M34 45H186M34 66H186M79 23V88M113 23V88M147 23V88"/><path class="accent-stroke" d="M34 23L110 7L186 23M79 45L113 66L147 45"/><path d="M34 88H186M28 94H192"/><circle cx="113" cy="66" r="4"/></svg>
+          <h3>Structural<br>engineering</h3>
+          <p>Interest in structural systems, load paths, member behaviour, reinforced concrete and buildable design thinking.</p>
+          <div class="tag-row"><span>RCC</span><span>Load paths</span><span>BBS</span></div>
+        </article>
+        <article class="expertise-card reveal">
+          <div class="card-top"><span>03 / DIGITAL</span><span class="card-icon" aria-hidden="true">⌘</span></div>
+          <svg class="mini-illustration" viewBox="0 0 220 110" aria-hidden="true"><rect x="37" y="13" width="146" height="79" rx="5"/><path d="M37 31H183M58 47H104M58 59H141M58 71H122M48 22H50M57 22H59M66 22H68"/><path class="accent-stroke" d="M147 53L158 64L174 43"/><path d="M91 101H129M110 92V101"/></svg>
+          <h3>Digital tools<br>for engineering</h3>
+          <p>Building useful web-based tools and structured workflows that make technical information easier to manage.</p>
+          <div class="tag-row"><span>PHP</span><span>JavaScript</span><span>MySQL</span></div>
+        </article>
+      </div>
+    </section>
 
-            <p class="social-links px-8 font-dmserif text-indigo-900 text-xl">Social Links</p>
-            <br>
-
-            <a href="https://www.linkedin.com/in/abhi-khillare-b191bb1a0/" class="px-10 py-1 flex items-center font-ebgrmd text-gray-700">
-                <i class='bx rounded bg-gray-300 p-1 bxl-linkedin'></i><span class="px-2 font-bold">Linked In
-                </span></a>
-
-            <a href="https://www.facebook.com/4483ABHIKHILLARE/" class="px-10 py-1 flex items-center font-ebgrmd text-gray-700">
-                <i class='bx rounded bg-gray-300 p-1 bxl-facebook'></i><span class="px-2 font-bold">Facebook </span></a>
-
-            <a href="https://github.com/abhaykhillare" class="px-10 py-1 flex items-center font-ebgrmd text-gray-700">
-                <i class='bx rounded bg-gray-300 p-1 bxl-github'></i><span class="px-2 font-bold">Github </span></a>
-
-            <a href="https://www.instagram.com/abhikhillare" class="px-10 py-1 flex items-center font-ebgrmd text-gray-700">
-                <i class='bx rounded bg-gray-300 p-1 bxl-instagram'></i><span class="px-2 font-bold">Instagram
-                </span></a>
-
-            <a href="https://twitter.com/abhikhillare_" class="px-10 py-1 flex items-center font-ebgrmd text-gray-700">
-                <i class='bx rounded bg-gray-300 p-1 bxl-twitter'></i><span class="px-2 font-bold">Twitter </span></a>
-
+    <section class="work-section" id="work">
+      <div class="section-wrap">
+        <div class="work-heading reveal">
+          <div class="section-kicker"><span>03</span> / SELECTED WORK</div>
+          <div><h2>Where ideas meet<br><em>the real world.</em></h2><p class="heading-note">A snapshot of the problems and disciplines I like working on.</p></div>
         </div>
-        <div class="border-2 mt-6"></div>
-        <div class="mt-6 font-ebgrmd pb-6">
-
-            <p class="social-links px-8 font-dmserif text-indigo-900 text-xl">Technologies I Know</p>
-            <br>
-
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    HTML
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    CSS
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    Javascript
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    PHP
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    SQL
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    MySQL
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    Ajax
-                </span>
-            </p>
-
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    JSON
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    Tailwind CSS
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    JQuery
-                </span>
-            </p>
-            <p>
-                <span class="px-14 font-bold text-red-700">
-                    Search Engine Optimisation
-                </span>
-            </p>
-
+        <div class="work-list">
+          <article class="work-item reveal">
+            <div class="work-number">01</div>
+            <div class="work-visual work-visual-blueprint" aria-hidden="true">
+              <svg viewBox="0 0 300 180"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M45 145V55L150 24L255 55V145M45 85L150 54L255 85M45 115L150 84L255 115M80 45V155M115 34V145M150 24V135M185 34V145M220 45V155"/><path d="M45 145L150 174L255 145M45 55L150 85L255 55M45 85L150 115L255 85" opacity=".5"/><path d="M32 55H20M32 145H20M24 55V145M24 55L20 61M24 55L28 61M24 145L20 139M24 145L28 139"/></g><g fill="#ee956a"><circle cx="45" cy="55" r="3"/><circle cx="150" cy="24" r="3"/><circle cx="255" cy="55" r="3"/></g></svg>
+              <span class="visual-label">01 / FRAME STUDY</span>
+            </div>
+            <div class="work-content"><div class="work-type">STRUCTURAL THINKING</div><h3>Understanding the<br>structural frame</h3><p>Exploring how beams, columns and slabs work together — from load transfer and member behaviour to practical detailing considerations.</p><div class="work-footer"><span>STRUCTURES · RCC · DETAILING</span><span class="work-arrow">↗</span></div></div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-number">02</div>
+            <div class="work-visual work-visual-site" aria-hidden="true">
+              <svg viewBox="0 0 300 180"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M35 150H265M57 150V80L150 34L243 80V150M57 80H243M83 68V150M123 50V150M177 50V150M217 68V150"/><path d="M57 110H243M83 110L123 91L177 110L217 91"/><path d="M35 150L57 137L83 150L123 137L150 150L177 137L217 150L243 137L265 150" opacity=".6"/><path d="M150 34V14M143 21L150 14L157 21"/></g><g fill="#ee956a"><rect x="76" y="91" width="12" height="19"/><rect x="211" y="91" width="12" height="19"/><circle cx="150" cy="34" r="4"/></g></svg>
+              <span class="visual-label">02 / SITE NOTES</span>
+            </div>
+            <div class="work-content"><div class="work-type">FIELD PRACTICE</div><h3>Inspection & quality<br>documentation</h3><p>Turning site observations into structured inspection records, flat-wise status tracking and clearer reporting for project teams.</p><div class="work-footer"><span>INSPECTION · REPORTING · QA / QC</span><span class="work-arrow">↗</span></div></div>
+          </article>
+          <article class="work-item reveal">
+            <div class="work-number">03</div>
+            <div class="work-visual work-visual-digital" aria-hidden="true">
+              <svg viewBox="0 0 300 180"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="46" y="24" width="208" height="130" rx="5"/><path d="M46 48H254M64 37H66M76 37H78M88 37H90M67 67H145M67 82H126M67 97H162M67 112H119"/><rect x="176" y="65" width="55" height="65" rx="3"/><path d="M188 116L199 104L209 111L221 88"/><path d="M87 165H213M150 154V165"/></g><g fill="#ee956a"><circle cx="199" cy="104" r="3"/><circle cx="221" cy="88" r="3"/></g></svg>
+              <span class="visual-label">03 / DIGITAL WORKFLOW</span>
+            </div>
+            <div class="work-content"><div class="work-type">ENGINEERING + TECHNOLOGY</div><h3>Tools that make<br>workflow clearer</h3><p>Applying web development and database design to practical engineering use cases, with an emphasis on traceability and usability.</p><div class="work-footer"><span>WEB TOOLS · DATA · AUTOMATION</span><span class="work-arrow">↗</span></div></div>
+          </article>
         </div>
-        <div class="bg-indigo-800 font-dmserif text-white p-8">
-            <p class="text-lg">reach me at</p>
-            <a href="tel:+91 9373052424" class="text-gray-400">+91 9373052424</a>
-            <br>
-            <a href="mailto:dhanrajkhillare999@gmail.com" class="text-gray-400">Dhanrajkhillare999@gmail.com</a>
-            <address class="text-gray-400">At Deogiri institute of engineering and management studies, <br>
-                Ch.Sambhajinagar</address>
-            <br><br><br><br><br><br>
-        </div>
+      </div>
+    </section>
 
-    </div>
-   
-    <script src="script.js"></script>
+    <section class="principles-section section-wrap">
+      <div class="section-kicker"><span>04</span> / MY APPROACH</div>
+      <div class="principles-layout">
+        <h2 class="reveal">Think precisely.<br><em>Build responsibly.</em></h2>
+        <div class="principles-list">
+          <div class="principle reveal"><span>01</span><div><h3>Understand the system</h3><p>Look beyond isolated components and understand how the whole system behaves.</p></div><span class="principle-plus">+</span></div>
+          <div class="principle reveal"><span>02</span><div><h3>Respect the details</h3><p>Good outcomes depend on accurate observations, clear drawings and disciplined execution.</p></div><span class="principle-plus">+</span></div>
+          <div class="principle reveal"><span>03</span><div><h3>Keep improving the process</h3><p>Use practical technology to reduce friction, improve records and support better decisions.</p></div><span class="principle-plus">+</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-inner">
+        <div class="section-kicker"><span>05</span> / GET IN TOUCH</div>
+        <div class="contact-main reveal">
+          <div class="contact-copy"><p class="contact-overline">HAVE A PROJECT OR AN IDEA?</p><h2>Let’s make<br>something <em>solid.</em></h2><a class="button button-light" href="mailto:dhanrajkhillare999@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a></div>
+          <div class="contact-details">
+            <div class="contact-detail"><span>EMAIL</span><a href="mailto:dhanrajkhillare999@gmail.com">dhanrajkhillare999@gmail.com</a></div>
+            <div class="contact-detail"><span>PHONE</span><a href="tel:+919373052424">+91 93730 52424</a></div>
+            <div class="contact-detail"><span>LOCATION</span><p>Chhatrapati Sambhajinagar,<br>Maharashtra, India</p></div>
+            <div class="social-row">
+              <a href="https://www.linkedin.com/in/abhi-khillare-b191bb1a0/" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+              <a href="https://github.com/abhaykhillare" target="_blank" rel="noreferrer">GITHUB ↗</a>
+              <a href="https://www.instagram.com/abhikhillare" target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
+              <a href="https://www.facebook.com/4483ABHIKHILLARE/" target="_blank" rel="noreferrer">FACEBOOK ↗</a>
+              <a href="https://twitter.com/abhikhillare_" target="_blank" rel="noreferrer">X / TWITTER ↗</a>
+            </div>
+          </div>
+        </div>
+        <footer class="site-footer"><a class="footer-brand" href="#top">AK<span>.</span></a><span>DESIGNED WITH INTENTION · <span id="current-year">2026</span></span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
