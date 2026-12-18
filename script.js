@@ -1,49 +1,91 @@
+(() => {
+  const root = document.documentElement;
+  const themeButton = document.querySelector('.theme-toggle');
+  const themeColorMeta = document.querySelector('#theme-color-meta');
+  const themeStorageKey = 'abhi-portfolio-theme';
 
-const typedTextSpan = document.querySelector(".typed-text");
-const cursorSpan = document.querySelector(".cursor");
-
-const textArray =
-    [
-
-        "Frontend Developer",
-        "Backend Developer",
-        "S E O Expert",
-        "PHP Developer"
-    ];
-const typingDelay = 100;
-const erasingDelay = 100;
-const newTextDelay = 500; // Delay between current and next text
-let textArrayIndex = 0;
-let charIndex = 0;
-
-function type() {
-    if (charIndex < textArray[textArrayIndex].length) {
-        if (!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
-        typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-        charIndex++;
-        setTimeout(type, typingDelay);
+  const readStoredTheme = () => {
+    try {
+      const stored = window.localStorage.getItem(themeStorageKey);
+      return stored === 'dark' || stored === 'light' ? stored : null;
+    } catch (error) {
+      return null;
     }
-    else {
-        cursorSpan.classList.remove("typing");
-        setTimeout(erase, newTextDelay);
-    }
-}
+  };
 
-function erase() {
-    if (charIndex > 0) {
-        if (!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
-        typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-        charIndex--;
-        setTimeout(erase, erasingDelay);
-    }
-    else {
-        cursorSpan.classList.remove("typing");
-        textArrayIndex++;
-        if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-        setTimeout(type, typingDelay + 1100);
-    }
-}
+  const storedTheme = readStoredTheme();
+  const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let currentTheme = storedTheme || (systemPrefersDark ? 'dark' : 'light');
 
-document.addEventListener("DOMContentLoaded", function () { // On DOM Load initiate the effect
-    if (textArray.length) setTimeout(type, newTextDelay + 250);
-});
+  const applyTheme = (theme, persist = false) => {
+    currentTheme = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', currentTheme);
+
+    const isDark = currentTheme === 'dark';
+    if (themeButton) {
+      const nextTheme = isDark ? 'light' : 'dark';
+      const label = `Switch to ${nextTheme} mode`;
+      themeButton.setAttribute('aria-label', label);
+      themeButton.setAttribute('title', label);
+      themeButton.setAttribute('aria-pressed', String(isDark));
+    }
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#111a18' : '#f4f2ec');
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(themeStorageKey, currentTheme);
+      } catch (error) {
+        // The theme still works for this visit when storage is unavailable.
+      }
+    }
+  };
+
+  applyTheme(currentTheme);
+
+  if (themeButton) {
+    themeButton.addEventListener('click', () => {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.site-nav');
+
+  if (menuButton && nav) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('is-open', !isOpen);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+  }
+
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('is-visible'));
+  }
+
+  const year = document.getElementById('current-year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
